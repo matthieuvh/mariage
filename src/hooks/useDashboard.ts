@@ -216,6 +216,28 @@ export function useDashboard() {
     },
   })
 
+  // 4. Update wedding mutation
+  const updateWeddingMutation = useMutation({
+    mutationFn: async ({
+      title,
+      eventDate,
+    }: {
+      title?: string
+      eventDate?: string | null
+    }) => {
+      if (!weddingId) throw new Error('Pas de mariage lié')
+      const patch: { title?: string; event_date?: string | null } = {}
+      if (title !== undefined) patch.title = title
+      if (eventDate !== undefined) patch.event_date = eventDate
+      const { error } = await supabase.from('weddings').update(patch).eq('id', weddingId)
+      if (error) throw error
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['wedding', user?.id] })
+      qc.invalidateQueries({ queryKey: ['dashboard', weddingId] })
+    },
+  })
+
   return {
     // IDs & loading
     weddingId,
@@ -239,5 +261,9 @@ export function useDashboard() {
       createWeddingMutation.mutateAsync({ title, eventDate }),
     isCreatingWedding: createWeddingMutation.isPending,
     createWeddingError: createWeddingMutation.error,
+
+    updateWedding: (title?: string, eventDate?: string | null) =>
+      updateWeddingMutation.mutateAsync({ title, eventDate }),
+    isUpdatingWedding: updateWeddingMutation.isPending,
   }
 }

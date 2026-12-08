@@ -58,7 +58,7 @@ export default function AssistantPage() {
     queryFn: async () => {
       const { data } = await supabase
         .from('weddings')
-        .select('name, wedding_date, budget_total_cents')
+        .select('title, event_date, target_budget_cents')
         .eq('id', weddingId!)
         .single()
       return data
@@ -194,9 +194,9 @@ export default function AssistantPage() {
       const token = await getAuthToken()
       const context = {
         wedding_id: weddingId,
-        weddingTitle: wedding?.name,
-        eventDate: wedding?.wedding_date,
-        budgetTotalCents: wedding?.budget_total_cents,
+        weddingTitle: wedding?.title,
+        eventDate: wedding?.event_date,
+        budgetTotalCents: wedding?.target_budget_cents,
       }
 
       const res = await fetch(`${supabaseUrl}/functions/v1/ai-chat`, {
@@ -296,9 +296,9 @@ export default function AssistantPage() {
           </div>
           <div className="w-64">
             <ContextPanel
-              weddingTitle={wedding?.name}
-              eventDate={wedding?.wedding_date}
-              budgetTotalCents={wedding?.budget_total_cents}
+              weddingTitle={wedding?.title}
+              eventDate={wedding?.event_date}
+              budgetTotalCents={wedding?.target_budget_cents}
             />
           </div>
         </div>

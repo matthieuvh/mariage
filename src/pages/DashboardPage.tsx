@@ -294,6 +294,8 @@ export default function DashboardPage() {
     createWedding,
     isCreatingWedding,
     createWeddingError,
+    updateWedding,
+    isUpdatingWedding,
   } = useDashboard()
 
   const firstName = user?.user_metadata?.['first_name'] as string | undefined
@@ -375,8 +377,8 @@ export default function DashboardPage() {
                 <span className="text-terracotta capitalize">{displayName}</span>
               </h1>
               <p className="text-sm text-olive-400 mt-1 capitalize">{today}</p>
-              {wedding?.name && (
-                <p className="text-xs text-olive-500 mt-0.5 font-medium">{wedding.name}</p>
+              {wedding?.title && (
+                <p className="text-xs text-olive-500 mt-0.5 font-medium">{wedding.title}</p>
               )}
             </div>
             {weddingId && <PresenceIndicator weddingId={weddingId} />}
@@ -391,7 +393,12 @@ export default function DashboardPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
           >
-            <CountdownCard eventDate={wedding?.wedding_date ?? null} />
+            <CountdownCard
+              eventDate={wedding?.event_date ?? null}
+              title={wedding?.title}
+              onUpdate={(title, date) => updateWedding(title, date)}
+              isUpdating={isUpdatingWedding}
+            />
           </motion.div>
 
           <motion.div

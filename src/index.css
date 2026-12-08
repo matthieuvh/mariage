@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Custom colors */
+  --color-ecru: #F6F0E4;
+
+  --color-olive: #747D50;
+  --color-olive-50: #f4f5f0;
+  --color-olive-100: #e4e7d9;
+  --color-olive-200: #c9cfb5;
+  --color-olive-300: #a7b189;
+  --color-olive-400: #8a9463;
+  --color-olive-500: #747D50;
+  --color-olive-600: #5c6340;
+  --color-olive-700: #494f33;
+  --color-olive-800: #3b4029;
+  --color-olive-900: #323623;
+
+  --color-terracotta: #C17950;
+  --color-terracotta-50: #fdf6f1;
+  --color-terracotta-100: #faeadf;
+  --color-terracotta-200: #f4d2bc;
+  --color-terracotta-300: #ebb390;
+  --color-terracotta-400: #e08c62;
+  --color-terracotta-500: #C17950;
+  --color-terracotta-600: #b46238;
+  --color-terracotta-700: #964f2e;
+  --color-terracotta-800: #7a4029;
+  --color-terracotta-900: #633624;
+
+  --color-citron: #E8C449;
+  --color-citron-50: #fdfbec;
+  --color-citron-100: #faf4ca;
+  --color-citron-200: #f4e791;
+  --color-citron-300: #eed65a;
+  --color-citron-400: #E8C449;
+  --color-citron-500: #d9aa22;
+  --color-citron-600: #bb8818;
+  --color-citron-700: #966517;
+  --color-citron-800: #7c5119;
+  --color-citron-900: #6a441b;
+
+  /* Custom fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ecru text-gray-800 min-h-screen;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-terracotta text-white px-4 py-2 rounded-lg hover:bg-terracotta-600 transition-colors font-medium;
+  }
+
+  .btn-secondary {
+    @apply bg-olive text-white px-4 py-2 rounded-lg hover:bg-olive-600 transition-colors font-medium;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-olive/50 focus:border-olive bg-white;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F0E4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #747D50;
+  border-radius: 3px;
+}

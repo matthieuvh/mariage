@@ -4,13 +4,10 @@ import { Loader2, Leaf, Heart } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
-// Predefined accounts — no open signup, private app
 const USERS = [
   {
     key: 'matthieu',
     label: 'Matthieu',
-    email: 'matthieu@dolcevita.local',
-    password: '0qruWeeO93Gb4FWXUQ87wtx',
     initial: 'M',
     color: 'bg-olive',
     hoverColor: 'hover:bg-olive/90',
@@ -19,8 +16,6 @@ const USERS = [
   {
     key: 'stephanie',
     label: 'Stéphanie',
-    email: 'stephanie@dolcevita.local',
-    password: 'b7Gk7mprx1Qn18MIxMt6sn',
     initial: 'S',
     color: 'bg-terracotta',
     hoverColor: 'hover:bg-terracotta/90',
@@ -33,19 +28,37 @@ export default function AuthPage() {
   const [loading, setLoading] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const handleLogin = async (user: typeof USERS[number]) => {
-    setLoading(user.key)
+  const handleLogin = async (userKey: string) => {
+    setLoading(userKey)
     setError(null)
-    const { error: err } = await supabase.auth.signInWithPassword({
-      email: user.email,
-      password: user.password,
-    })
-    if (err) {
+
+    try {
+      const { data, error: fnError } = await supabase.functions.invoke('user-auth', {
+        body: { user: userKey },
+      })
+
+      if (fnError || !data?.access_token) {
+        setError('Connexion impossible. Réessaie dans un instant.')
+        setLoading(null)
+        return
+      }
+
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+      })
+
+      if (sessionError) {
+        setError('Connexion impossible. Réessaie dans un instant.')
+        setLoading(null)
+        return
+      }
+
+      navigate('/')
+    } catch {
       setError('Connexion impossible. Réessaie dans un instant.')
       setLoading(null)
-      return
     }
-    navigate('/')
   }
 
   return (
@@ -94,14 +107,14 @@ export default function AuthPage() {
           </div>
 
           {/* Profile picker */}
-          <div className="px-8 pb-8 space-y-3">
+          <div className="px-8 pb-10 space-y-3">
             <p className="text-center text-sm text-gray-500 mb-6">Qui es-tu&nbsp;?</p>
 
             {USERS.map((user) => (
               <motion.button
                 key={user.key}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => handleLogin(user)}
+                onClick={() => handleLogin(user.key)}
                 disabled={loading !== null}
                 className={`
                   w-full flex items-center gap-4 px-5 py-4 rounded-xl
@@ -112,7 +125,6 @@ export default function AuthPage() {
                   shadow-sm hover:shadow-md
                 `}
               >
-                {/* Avatar */}
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg font-bold shrink-0">
                   {loading === user.key
                     ? <Loader2 className="w-5 h-5 animate-spin" />
